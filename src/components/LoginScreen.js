@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   SafeAreaView,
   View,
@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { DEMO_ACCOUNT } from '../constants/attendanceData';
+import { testServerConnection } from '../services/basicApi';
 
 export default function LoginScreen({
   loginNim,
@@ -21,6 +22,16 @@ export default function LoginScreen({
   onFillDemo,
   onLogin,
 }) {
+  const [serverStatus, setServerStatus] = useState(null);
+  const [testing, setTesting] = useState(false);
+
+  const handleTestServer = async () => {
+    setTesting(true);
+    const result = await testServerConnection();
+    setServerStatus(result);
+    setTesting(false);
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-slate-50">
       <KeyboardAvoidingView
@@ -80,6 +91,26 @@ export default function LoginScreen({
             >
               <Text className="text-white text-[15px] font-bold">Masuk ke BASIC</Text>
             </TouchableOpacity>
+
+            <TouchableOpacity
+              className="border border-slate-300 bg-slate-50 rounded-xl py-2.5 items-center mt-2.5"
+              onPress={handleTestServer}
+              disabled={testing}
+            >
+              <Text className="text-slate-700 text-[13px] font-semibold">
+                {testing ? 'Menghubungkan...' : 'Test Connection'}
+              </Text>
+            </TouchableOpacity>
+
+            {serverStatus ? (
+              <Text
+                className={`text-xs mt-2 font-medium ${
+                  serverStatus.ok ? 'text-green-700' : 'text-red-700'
+                }`}
+              >
+                {serverStatus.message}
+              </Text>
+            ) : null}
 
             <Text className="text-xs text-slate-500 mt-2.5">
               Akun demo: NIM {DEMO_ACCOUNT.nim} • Sandi {DEMO_ACCOUNT.password}
