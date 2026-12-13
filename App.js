@@ -177,6 +177,33 @@ export default function App() {
     }
   };
 
+  const handleGuestLogin = async () => {
+    try {
+      await tokenStorage.clear();
+      await sessionStorage.clear();
+    } catch {
+      // Guest access should still work if storage is unavailable.
+    }
+
+    resetAttendance();
+    setToken(null);
+    setIsLoggedIn(true);
+    setProfile({
+      name: 'Tamu',
+      nim: '',
+      major: '',
+      semester: '',
+      role: 'tamu',
+      username: '',
+      id: '',
+    });
+    setLoginNim('');
+    setLoginPass('');
+    setLoginError('');
+    setActiveTab('home');
+    setProfileModalVisible(false);
+  };
+
   const handleLogout = async () => {
     try {
       await tokenStorage.clear();
@@ -234,6 +261,7 @@ export default function App() {
         onChangeNim={setLoginNim}
         onChangePass={setLoginPass}
         onLogin={handleLogin}
+        onGuestLogin={handleGuestLogin}
         loading={loginLoading}
       />
     );

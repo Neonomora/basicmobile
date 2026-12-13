@@ -18,6 +18,7 @@ export default function LoginScreen({
   onChangeNim,
   onChangePass,
   onLogin,
+  onGuestLogin,
   loading,
 }) {
   return (
@@ -76,6 +77,29 @@ export default function LoginScreen({
                 {loading ? 'Memasukkan...' : 'Masuk ke BASIC'}
               </Text>
             </TouchableOpacity>
+
+            <View className="flex-row items-center mt-4">
+              <View className="flex-1 h-px bg-slate-200" />
+              <Text className="px-3 text-[11px] font-semibold text-slate-400">
+                atau
+              </Text>
+              <View className="flex-1 h-px bg-slate-200" />
+            </View>
+
+            <TouchableOpacity
+              className="mt-3 flex-row items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-[11px]"
+              onPress={onGuestLogin}
+              disabled={loading}
+            >
+              <Ionicons name="person-outline" size={16} color="#475569" />
+              <Text className="text-slate-700 text-[13px] font-bold">
+                Masuk sebagai Tamu
+              </Text>
+            </TouchableOpacity>
+
+            <Text className="text-[10px] text-slate-400 text-center mt-2">
+              Tamu melihat data contoh; akses admin tidak tersedia.
+            </Text>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
